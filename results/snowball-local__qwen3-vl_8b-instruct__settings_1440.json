@@ -1,0 +1,32 @@
+{
+  "label": "snowball-local",
+  "model": "qwen3-vl:8b-instruct",
+  "host": "Windows",
+  "when": "2026-12-23 22:18",
+  "http_rtt_ms": 0.1,
+  "cold_load_s": 2.3,
+  "routing": {
+    "correct": "9/12",
+    "median_ms": 53,
+    "max_ms": 112,
+    "misses": [
+      "Install 7-Zip -> computer (wanted direct)",
+      "Rename every photo in this folder by date -> computer (wanted direct)",
+      "Research the best local speech model and install it -> research (wanted hybrid)"
+    ]
+  },
+  "answer": {
+    "ttft_ms": 24,
+    "tokens_per_s": 157.6
+  },
+  "grounding": {
+    "correct": "11/11",
+    "image": "settings_1440.jpg",
+    "image_kb": 63,
+    "prompt_tokens": 1306,
+    "first_ms": 605,
+    "median_ms": 189,
+    "max_ms": 198,
+    "misses": []
+  }
+}
