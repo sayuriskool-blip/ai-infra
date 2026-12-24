@@ -38,7 +38,7 @@ Say "answering on this PC: $ok"; if (-not $ok) { & $t3 service status; exit 1 }
 Say "listening on: $((Get-NetTCPConnection -State Listen -LocalPort $port).LocalAddress -join ', ')"
 tailscale serve --bg --tcp=$port "tcp://127.0.0.1:$port" | Out-Null
 tailscale serve status
-& $t3 project add --title 'ai-infra (snowball)' $repo
+$p = & $t3 project add --title 'ai-infra (snowball)' $repo 2>&1 | Out-String; if ($p -match 'Added project|AlreadyExists') { Say 'project ai-infra is there' } else { $p }
 
 if ($Pair) {
     $name = (tailscale status --json | ConvertFrom-Json).Self.HostName.ToLower(); $link = "$env:TEMP\t3-pair.txt"
