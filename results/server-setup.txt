@@ -23,3 +23,4 @@ server setup 2026-12-23 22:12
 22:34:07 pulled qwen4:35b-a3b in 15.4 min
 22:42:55 loaded: qwen4:35b-a3b    2590105c1e3f    22 GB    100% GPU     8192       llamacpp    Forever    
 22:42:55 vram: 23927 MiB, 24564 MiB
+22:42:57 done
