@@ -1,0 +1,5 @@
+UI Automation, foreground: 407 controls, median 86 ms, first 89 ms
+UI Automation, taskbar: 27 controls, median 15 ms, first 18 ms
+Screenshot at 2880px wide (screen 2880x1800): capture 54 ms + shrink and JPEG 11 ms, 401 KB
+Screenshot at 1440px wide (screen 2880x1800): capture 55 ms + shrink and JPEG 22 ms, 144 KB
+Screenshot at 960px wide (screen 2880x1800): capture 51 ms + shrink and JPEG 14 ms, 76 KB
