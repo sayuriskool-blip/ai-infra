@@ -1,0 +1,55 @@
+snapshot 2026-12-23 23:57
+os: Microsoft Windows 11 Home 10.0.26300, up since 12/17/2026 02:18:37
+gpu: NVIDIA GeForce RTX 4090, 610.88, 15042 MiB, 24564 MiB, 4 %, 30
+disk C: 2774 GB free
+ollama settings:
+  OLLAMA_CONTEXT_LENGTH=8192
+  OLLAMA_FLASH_ATTENTION=1
+  OLLAMA_KEEP_ALIVE=-1
+  OLLAMA_MAX_LOADED_MODELS=2
+  OLLAMA_NUM_PARALLEL=1
+versions:
+  ollama 0.40.25
+  claude 2.1.356 (Claude Code)
+  t3 t3 v0.1.17
+  tailscale 1.106.6
+  git git version 2.52.0.windows.1
+listening:
+  fd7a:115c:a1e0::b62a:2f22:11434 tailscaled
+  fd7a:115c:a1e0::b62a:2f22:3773 tailscaled
+  127.0.0.1:11434 ollama
+  100.84.47.33:11434 tailscaled
+  127.0.0.1:3773 t3
+  100.84.47.33:3773 tailscaled
+tailscale serve:
+  |-- tcp://snowball.<tailnet>.ts.net:11434 (tailnet only)
+  |-- tcp://<tailscale-ip>:11434
+  |-- tcp://[<tailscale-ip6>]:11434
+  |--> tcp://127.0.0.1:11434
+  |-- tcp://snowball.<tailnet>.ts.net:3773 (tailnet only)
+  |-- tcp://<tailscale-ip>:3773
+  |-- tcp://[<tailscale-ip6>]:3773
+  |--> tcp://127.0.0.1:3773
+  
+tailscale prefs: unattended=True accept-routes=False shields-up=False ssh=False exit-node=False
+t3 service.env:
+  T3CODE_HOST=127.0.0.1
+  T3CODE_PORT=3773
+t3 settings:
+  {
+      "defaultRuntimeMode":  "auto"
+  }
+scheduled tasks:
+  t3code-SNOWBALL-PC Running runs as Interactive/Limited
+ollama in startup folder: True
+CLAUDE.md rules:
+  
+  # This PC
+  
+  Nobody is near this PC, and Chrome Remote Desktop is the only way to control its screen. Never do anything that could cut it off:
+  no reboot, shutdown, sleep or sign-out; no driver, BIOS, WSL or Hyper-V changes; no Wi-Fi, VPN, Tailscale or firewall changes.
+  Do not stop Ollama, Tailscale, T3 Code or Chrome Remote Desktop. If a task needs any of these, stop and ask the owner.
+claude signed in: False
+dexter or opensky present: False / False
+chrome remote desktop service: Running
+power, sleep on mains: Current AC Power Setting Index: 0x00000000
