@@ -1,0 +1,17 @@
+server setup 2026-12-23 22:12
+22:12:57 cpu: Intel(R) Core(TM) i7-14700K
+22:12:57 board: ROG MAXIMUS Z690 FORMULA
+22:12:57 ram: 64 GB
+22:12:57   dimm F5-6000J2836G32G 32 GB rated 6000 running 6000
+22:12:57   dimm F5-6000J2836G32G 32 GB rated 6000 running 6000
+22:12:57 disk C: 2821 GB free
+22:12:57 disk D: 3736 GB free
+22:12:57 gpu: NVIDIA GeForce RTX 4090, 2600 MiB, 24564 MiB, 610.88
+22:12:57 autostart ollama: True
+22:12:57 settings changed, restarting Ollama
+22:13:03 ollama 0.40.25 is up
+22:13:04 listening on: 127.0.0.1
+22:13:04 pulling qwen3-vl:4b-instruct
+22:14:34 pulled qwen3-vl:4b-instruct in 1.5 min
+22:15:48 loaded: qwen3-vl:4b-instruct    84f7ed8042fa    4.4 GB    100% GPU     8192       llamacpp    Forever    
+22:15:48 vram: 7962 MiB, 24564 MiB

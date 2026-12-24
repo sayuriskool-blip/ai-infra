@@ -1,0 +1,30 @@
+{
+  "label": "snowball-local",
+  "model": "qwen3-vl:4b-instruct",
+  "host": "Windows",
+  "when": "2026-12-23 22:14",
+  "http_rtt_ms": 0.1,
+  "cold_load_s": 30.74,
+  "routing": {
+    "correct": "11/12",
+    "median_ms": 41,
+    "max_ms": 10818,
+    "misses": [
+      "Rename every photo in this folder by date -> computer (wanted direct)"
+    ]
+  },
+  "answer": {
+    "ttft_ms": 21,
+    "tokens_per_s": 249.7
+  },
+  "grounding": {
+    "correct": "11/11",
+    "image": "settings_1440.jpg",
+    "image_kb": 63,
+    "prompt_tokens": 1306,
+    "first_ms": 11511,
+    "median_ms": 141,
+    "max_ms": 152,
+    "misses": []
+  }
+}
