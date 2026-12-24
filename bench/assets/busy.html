@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>busy</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font:12px "Segoe UI";width:1440px;height:900px;overflow:hidden;background:#fff;color:#222}
+.bar{display:flex;align-items:center;gap:2px;height:32px;border-bottom:1px solid #ddd;padding:0 8px;background:#f6f6f6}
+.b{padding:3px 8px;border-radius:4px}.i{width:24px;height:24px;display:grid;place-items:center;font:14px "Segoe UI Symbol";border-radius:4px}
+.main{display:flex;height:836px}.side{width:190px;border-right:1px solid #ddd;padding:6px}.side div{padding:4px 8px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #eee;padding:4px 8px;text-align:left;font-size:12px;white-space:nowrap}
+.dark{background:#1e1e1e;color:#ccc}.dark .bar{background:#2d2d2d;border-color:#111}.dark .side{border-color:#111}.dark td,.dark th{border-color:#333}
+.foot{height:22px;font-size:11px}
+</style><body><script>
+const kind=location.hash.slice(1), T=[], h=(t,k)=>{T.push(k||t);return `data-t="${k||t}"`}
+const names='Avery Blake Casey Devon Ellis Finley Gray Harper Indigo Jules Kendall Logan Morgan Noel Oakley Parker Quinn Reese Sage Tatum Umber Vale Wren Xen Yael Zion'.split(' ')
+const btn=t=>`<div class="b" ${h(t)}>${t}</div>`, ico=(s,k)=>`<div class="i" ${h('the '+k+' icon','the '+k+' icon')}>${s}</div>`
+let top_,side,body
+if(kind==='mail'){
+ top_=['Archive','Delete','Snooze','Move to','Labels','Mark as read'].map(btn).join('')+ico('☆','star')+ico('⚙','settings gear')+ico('⎙','printer')+ico('⋮','three dots')
+ side=['Inbox','Starred','Sent','Drafts','Spam','Trash','Receipts','Travel','School'].map(t=>`<div ${h(t+' in the left sidebar',t+' in the left sidebar')}>${t}</div>`).join('')
+ body='<table>'+names.map((n,i)=>`<tr ${h('the message from '+n)}><td><input type=checkbox ${h('the checkbox next to '+n)}></td><td>${n}</td><td>${['Lunch on Friday?','Invoice attached','Notes from class','Re: weekend plan'][i%4]} - thanks, talk soon</td><td>${1+i%12}:${10+i} PM</td></tr>`).join('')+'</table>'
+}else if(kind==='sheet'){
+ top_=['File','Edit','View','Insert','Format','Data','Tools','Help'].map(btn).join('')+ico('B','bold')+ico('↶','undo')+ico('↷','redo')+ico('Σ','sum')+ico('⏷','filter')
+ side=['Budget','Payroll','Forecast','Archive 2025'].map(t=>`<div ${h('the '+t+' sheet')}>${t}</div>`).join('')
+ body='<table><tr><th></th>'+[...'ABCDEFGHIJKL'].map(c=>`<th>${c}</th>`).join('')+'</tr>'+[...Array(30)].map((_,r)=>`<tr><th>${r+1}</th>`+[...'ABCDEFGHIJKL'].map((c,j)=>`<td ${h('cell '+c+(r+1))}>${(r*37+j*91)%997}</td>`).join('')+'</tr>').join('')+'</table>'
+}else{
+ document.body.className='dark'
+ top_=['File','Edit','Selection','View','Go','Run','Terminal','Help'].map(btn).join('')+ico('▷','play')+ico('⚲','search')+ico('⎇','branch')+ico('✕','close')
+ side=['main.py','utils.py','config.json','README.md','test_api.py','routes.py','models.py','schema.sql','.gitignore'].map(t=>`<div ${h('the file '+t)}>${t}</div>`).join('')
+ body='<table>'+names.map((n,i)=>`<tr><td>${i+1}</td><td>def ${n.toLowerCase()}_${i}(request, limit=${i*5}):</td><td ${h('Run test next to '+n.toLowerCase()+'_'+i)}>Run test</td><td ${h('Debug next to '+n.toLowerCase()+'_'+i)}>Debug</td></tr>`).join('')+'</table>'
+}
+document.body.innerHTML=`<div class="bar">${top_}</div><div class="main"><div class="side">${side}</div><div style="flex:1">${body}</div></div><div class="bar foot">${['Sync','Ln 12, Col 8','UTF-8','Zoom 100%'].map(t=>`<div ${h(t+' in the bottom bar')}>${t}</div>`).join('&nbsp;&nbsp;')}</div>`
+const out=[...document.querySelectorAll('[data-t]')].map(e=>{const r=e.getBoundingClientRect();return{ask:e.dataset.t,box:[r.left,r.top,r.right,r.bottom].map(Math.round)}})
+const p=document.createElement('script');p.type='x';p.id='boxes';p.textContent=JSON.stringify(out);document.body.append(p)
+</script>
