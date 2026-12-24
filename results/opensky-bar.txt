@@ -1,0 +1,14 @@
+Opensky's bar, before and after client/patch_opensky.py (bench/bar_test.ps1, 2026-12-23). The question is typed, not spoken.
+
+BEFORE
+one press opens it:            visible=True  vanished 0x, appeared 1x   [13 ms shown]
+second press, after a click elsewhere, closes it: closed=False  vanished 0x, appeared 0x   []
+held for 1.3 s:                visible=True  vanished 13x, appeared 13x   [14 ms shown, 529 ms hidden, 577 ms 
+one typed question (typed=True): vanished 1x, appeared 1x   [1132 ms hidden, 1443 ms shown]
+The question hid the bar for 311 ms. closed= was read wrongly in this first version of the test; the counts are right.
+
+AFTER (three complete runs; two had no blink during the question, one had a 15 ms blink)
+one press opens it:            visible=True  vanished 0x, appeared 1x   [12 ms shown]
+second press, after a click elsewhere, closes it: closed=True  vanished 1x, appeared 0x   [15 ms hidden]
+held for 1.3 s:                visible=True  vanished 0x, appeared 1x   [15 ms shown]
+one typed question (typed=True): vanished 1x, appeared 1x   [949 ms hidden, 964 ms shown]
