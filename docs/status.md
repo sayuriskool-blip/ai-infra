@@ -24,12 +24,15 @@ Opensky's bar blinked and was awkward to open and close. `client/configure-opens
 | Before | Now |
 |---|---|
 | The bar hid for every screenshot (0.31 s for one question) | It stays; Windows leaves it out of the picture. A 15 ms blink remained in 3 of 8 runs |
-| Ctrl+Space closed it only if the bar had the keyboard | While it listens or works, Ctrl+Space stops and closes it from anywhere |
-| Holding Ctrl+Space opened and closed it over and over (13 times in 1.3 s) | One press, however long. Two presses less than 0.6 s apart count as one |
+| Ctrl+Space took the keyboard, and often needed a second press to listen | One press shows the bar and listens. The cursor stays in the app you were using |
+| Pressing it right after speaking threw the words away | The microphone goes off and the request is still carried out. If nothing was said, the bar closes. While it clicks or types, a press stops everything |
+| Holding Ctrl+Space opened and closed it over and over (13 times in 1.3 s) | One press, however long |
 
 - The bar no longer shows up in screenshots, recordings, screen sharing or remote control of this laptop.
 - An Opensky update removes the patch and the blinking comes back. Run `configure-opensky.ps1` again. If the new version's code differs, the patch changes nothing and says so.
-- The approval window is untouched. `-NoPatch` restores the original file.
+- After the last request the bar closes by itself after 3 s, unless there is an answer to read.
+- Approvals work as before, except that "yes" can't be spoken once the microphone is off. `-NoPatch` restores the original file.
+- Checked in the real app: window, microphone and cursor (`results/opensky-bar.txt`). Sending what was said on the second press is only tested with stand-ins so far.
 - Opensky's own tests give the same result with and without the patch (1,543 pass, 6 skipped).
 
 ## Known problems
@@ -107,7 +110,7 @@ The first two rows ran while snowball was downloading a large model, so they may
 ## Not done yet
 
 - Deep tier: rerun Qwen4 35B alone, then decide when it is loaded
-- Research routing: a question that needs the web is still answered from the model's memory or the screen
+- Research routing: a question that needs the web is still answered from the model's memory or the screen. An unfinished version is on the branch `web-research-wip`; its first answers were right in 9 of 17 checks
 - Reliable request-to-click timing
 - Hotkeys for the three tiers, streaming speech, spoken replies
 - Asked for: ChatGPT-style voice for questions. OpenAI's live voice model needs an API key, costs per use, and would need to be added for questions only

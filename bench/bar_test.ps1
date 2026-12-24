@@ -1,5 +1,5 @@
-# Does Opensky's bar stay put? Presses the real shortcut, types one harmless question, and counts how often the bar disappears.
-# Warn the person first: the bar opens and closes and the microphone is on for a moment. It types only while the bar has the keyboard.
+# Does Opensky's bar stay put? Presses the real shortcut and checks the window, the microphone and the cursor.
+# Warn the person first: the bar opens and closes and the microphone is on for a moment.
 $exe = "$env:LOCALAPPDATA\Programs\opensky\Opensky.exe"
 Add-Type @'
 using System; using System.Collections.Generic; using System.Diagnostics; using System.Runtime.InteropServices; using System.Text; using System.Threading;
@@ -31,10 +31,26 @@ public static class Bar {
 Get-Process opensky -ErrorAction SilentlyContinue | Where-Object Path -eq $exe | ForEach-Object { [void][Bar]::Pids.Add([uint32]$_.Id) }
 if (-not [Bar]::Pids.Count) { 'Opensky is not running'; exit 1 }
 function Close-Bar { Start-Process $exe '--stop' -Wait; Start-Sleep -Milliseconds 700 }
-$mine = [Bar]::GetForegroundWindow(); [Bar]::Start(); Start-Sleep -Milliseconds 300; Close-Bar; [void][Bar]::Take()
-[Bar]::Press(60); Start-Sleep -Milliseconds 1500; "one press opens it:            visible=$([Bar]::Visible())  $([Bar]::Take())"
-[void][Bar]::SetForegroundWindow($mine); Start-Sleep -Milliseconds 400; [void][Bar]::Take()
-[Bar]::Press(60); Start-Sleep -Milliseconds 900; "second press, after a click elsewhere, closes it: closed=$(-not [Bar]::Visible())  $([Bar]::Take())"; Close-Bar; [void][Bar]::Take()
-[Bar]::Press(1300); Start-Sleep -Milliseconds 900; "held for 1.3 s:                visible=$([Bar]::Visible())  $([Bar]::Take())"; Close-Bar; [void][Bar]::SetForegroundWindow($mine); Start-Sleep -Milliseconds 700; [void][Bar]::Take()
-[Bar]::Press(60); Start-Sleep -Milliseconds 700; [void][Bar]::Take(); $typed = [Bar]::Type("what is two plus two`n"); Start-Sleep -Milliseconds 9000
-"one typed question (typed=$typed): $([Bar]::Take())"; Close-Bar; [Bar]::End(); [void][Bar]::SetForegroundWindow($mine)
+Add-Type @'
+using System; using System.Runtime.InteropServices; using System.Collections.Generic;
+[ComImport, Guid("BCDE0395-E52F-467C-8E3D-C4579291692E")] class MMDE {}
+[ComImport, Guid("A95664D2-9614-4F35-A746-DE8DB63617E6"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface IEnum { int EnumAudioEndpoints(int flow, int mask, out IColl c); int GetDefaultAudioEndpoint(int flow, int role, out IDev d); }
+[ComImport, Guid("0BD7A1BE-7A1A-44DB-8397-CC5392387B5E"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface IColl { int GetCount(out uint n); int Item(uint i, out IDev d); }
+[ComImport, Guid("D666063F-1587-4E43-81F1-B948E807363F"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface IDev { int Activate(ref Guid id, int ctx, IntPtr p, [MarshalAs(UnmanagedType.IUnknown)] out object o); }
+[ComImport, Guid("77AA99A0-1BD6-484F-8BC7-2C654C9A9B6F"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface IMgr { int A(); int B(); int GetSessionEnumerator(out ISess s); }
+[ComImport, Guid("E2F5BB11-0570-40CA-ACDD-3AA01277DEE8"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface ISess { int GetCount(out int n); int GetSession(int i, [MarshalAs(UnmanagedType.IUnknown)] out object s); }
+[ComImport, Guid("bfb7ff88-7239-4fc9-8fa2-07c950be9c6d"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface ICtl { int GetState(out int s); int a(); int b(); int c(); int d(); int e(); int f(); int g(); int h(); int i(); int j(); int GetProcessId(out uint p); }
+public static class MicUse { public static uint[] Active() { var r = new List<uint>(); IColl c; ((IEnum)new MMDE()).EnumAudioEndpoints(1, 1, out c); uint n; c.GetCount(out n);
+  for (uint i = 0; i < n; i++) { IDev d; c.Item(i, out d); var g = typeof(IMgr).GUID; object o; d.Activate(ref g, 23, IntPtr.Zero, out o); ISess s; ((IMgr)o).GetSessionEnumerator(out s); int m; s.GetCount(out m);
+    for (int k = 0; k < m; k++) { object x; s.GetSession(k, out x); var t = (ICtl)x; int st; t.GetState(out st); uint p; t.GetProcessId(out p); if (st == 1) r.Add(p); } } return r.ToArray(); } }
+'@
+function Mic { [bool]([MicUse]::Active() | Where-Object { [Bar]::Pids.Contains($_) }) }
+function Show-State($what) { "{0,-44} visible={1,-5} microphone={2,-5} cursor stayed={3,-5} {4}" -f $what, [Bar]::Visible(), (Mic), ([Bar]::GetForegroundWindow() -eq $script:mine), [Bar]::Take() }
+[Bar]::Start(); Start-Sleep -Milliseconds 300; Close-Bar; [void][Bar]::Take(); $script:mine = [Bar]::GetForegroundWindow()
+foreach ($i in 1..3) {
+  [Bar]::Press(60); Start-Sleep -Milliseconds 1800; Show-State "round ${i}: first press (should listen)"
+  [Bar]::Press(60); Start-Sleep -Milliseconds 1800; Show-State "round ${i}: second press (nothing said: closes)"
+  if ([Bar]::Visible()) { Start-Sleep 5; Show-State '  it heard something in the room, 5 s later' ; Close-Bar; [void][Bar]::Take() }
+}
+[Bar]::Press(1300); Start-Sleep -Milliseconds 1200; Show-State 'held for 1.3 s (should listen, no blinking)'
+Close-Bar; Show-State 'closed'; [Bar]::End()

@@ -20,3 +20,14 @@ All eight runs after the patch
 - The question reached the 4090 PC in seven of eight. In the first run, right after the first patched launch, nothing arrived within the 5 s
   that version of the test waited. Cause unknown. It did not happen again, including after four more restarts of Opensky.
 Not tested: a spoken question, and a task that clicks. Two presses less than 0.6 s apart now count as one.
+
+
+SECOND VERSION OF THE PATCH, 2026-12-23 23:50 (bench/bar_test.ps1, real key presses, no speech; microphone= is read from the Windows audio system)
+round 1: first press (should listen)         visible=True  microphone=True  cursor stayed=True  vanished 0x, appeared 1x   [13 ms shown]
+round 1: second press (nothing said: closes) visible=False microphone=False cursor stayed=True  vanished 1x, appeared 0x   [18 ms hidden]
+round 2: first press (should listen)         visible=True  microphone=True  cursor stayed=True  vanished 0x, appeared 1x   [11 ms shown]
+round 2: second press (nothing said: closes) visible=False microphone=False cursor stayed=True  vanished 1x, appeared 0x   [14 ms hidden]
+round 3: first press (should listen)         visible=True  microphone=True  cursor stayed=True  vanished 0x, appeared 1x   [13 ms shown]
+round 3: second press (nothing said: closes) visible=False microphone=False cursor stayed=True  vanished 1x, appeared 0x   [18 ms hidden]
+held for 1.3 s (should listen, no blinking)  visible=True  microphone=True  cursor stayed=True  vanished 0x, appeared 1x   [12 ms shown]
+closed                                       visible=False microphone=False cursor stayed=True  vanished 1x, appeared 0x   [140 ms hidden]
