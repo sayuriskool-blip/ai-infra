@@ -14,6 +14,7 @@ Opensky (laptop) -> relay 127.0.0.1:11500 (laptop) -> Tailscale -> Ollama 127.0.
 - Voice is on. Ctrl+Space opens Opensky already listening; speech becomes text on the laptop, never on a server.
 - The relay sorts every request first. A question can only get a text answer: any click is removed in the relay, whatever the model says. If sorting fails, it counts as a question.
 - Opensky asks only before steps that could pay, send, share, delete, move, install or run a command. Only a person can press Allow: its approval window can't be read or clicked by automation.
+- T3 Code 0.1.17 is installed on the laptop and runs Claude Code through the owner's Claude subscription. See [t3-code.md](t3-code.md).
 
 ## Known problems
 
@@ -93,5 +94,6 @@ The first two rows ran while snowball was downloading a large model, so they may
 - Comparison with a cloud model and with a Mac
 - llama.cpp against Ollama
 - Health checks and automatic recovery beyond start at sign-in
-- 1Password, T3 Code, iPhone options
+- T3 Code on snowball, so coding agents can run there and be controlled from the laptop or a phone (plan in [t3-code.md](t3-code.md))
+- 1Password, iPhone options
 - Tailscale signs snowball out when its key expires (180 days by default). Turning that off for snowball is an account setting for the owner
