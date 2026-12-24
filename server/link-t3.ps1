@@ -17,7 +17,10 @@ if ($Link) {
     $f = Get-ChildItem $in, "$HOME\Downloads" -Filter 't3-link-*.txt' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 1
     if (-not $f) { 'no code has arrived'; exit 1 }
     $code = (Get-Content $f.FullName -Raw).Trim(); Remove-Item $f.FullName
-    $url = "http://$((& $ts ip -4 $Link | Select-Object -First 1).Trim()):3773"
+    # T3 accepts plain http only for a full Tailscale name (*.ts.net), where Tailscale already encrypts it.
+    $peer = ((& $ts status --json | Out-String) | ConvertFrom-Json).Peer.PSObject.Properties.Value | Where-Object { $_.DNSName -like "$Link.*" } | Select-Object -First 1
+    if (-not $peer) { "$Link is not on your Tailscale network"; exit 1 }
+    $url = "http://$($peer.DNSName.TrimEnd('.')):3773"
     (& $t3 environment link $url --pairing-code $code --access full-access 2>&1 | Out-String).Replace($code, '<code>')
 }
 if (-not $Send -and -not $Link) { & $t3 environment list }
