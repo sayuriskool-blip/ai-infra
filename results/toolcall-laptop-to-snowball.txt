@@ -1,0 +1,23 @@
+miss: the Network item in the left sidebar {"server_error": "{\"error\":{\"message\":\"invalid character '=' looking for beginning of value\",\"type\":\"api_error\",\"param\":null,\"code\":null}}\n"}
+miss: the Privacy item in the left sidebar {"server_error": "{\"error\":{\"message\":\"invalid character '=' looking for beginning of value\",\"type\":\"api_error\",\"param\":null,\"code\":null}}\n"}
+miss: the toggle switch for Night light {"role": "assistant", "content": "", "tool_calls": [{"id": "call_azagioxp", "index": 0, "type": "function", "function": {"name": "click", "arguments": "{\"x\":\"930\",\"y\":\"231\"}"}}]}
+miss: the toggle switch for HDR {"role": "assistant", "content": "", "tool_calls": [{"id": "call_vryp8ynz", "index": 0, "type": "function", "function": {"name": "click", "arguments": "{\"x\":\"930, 318\"}"}}]}
+miss: the Scale dropdown {"server_error": "{\"error\":{\"message\":\"invalid character '4' looking for beginning of object key string\",\"type\":\"api_error\",\"param\":null,\"code\":null}}\n"}
+miss: the Resolution dropdown {"server_error": "{\"error\":{\"message\":\"invalid character '4' looking for beginning of object key string\",\"type\":\"api_error\",\"param\":null,\"code\":null}}\n"}
+miss: the Orientation dropdown {"server_error": "{\"error\":{\"message\":\"invalid character '5' looking for beginning of object key string\",\"type\":\"api_error\",\"param\":null,\"code\":null}}\n"}
+miss: the Cancel button {"server_error": "{\"error\":{\"message\":\"invalid character '9' looking for beginning of object key string\",\"type\":\"api_error\",\"param\":null,\"code\":null}}\n"}
+miss: the Apply button {"role": "assistant", "content": "", "tool_calls": [{"id": "call_fy313g2w", "index": 0, "type": "function", "function": {"name": "click", "arguments": "{\"x\":\"922\",\"y\":\"930\"}"}}]}
+miss: the close window x in the top right corner {"server_error": "{\"error\":{\"message\":\"invalid character 'y' after object key:value pair\",\"type\":\"api_error\",\"param\":null,\"code\":null}}\n"}
+question, tool used=False, 1083 ms: 'DDR5 and DDR4 are both types of Synchronous Dynamic Random-Access Memory (SDRAM) used in c'
+question, tool used=False, 546 ms: 'Yes, HDR is turned on. The toggle switch next to "HDR" is in the "on" position, indicating'
+question, tool used=False, 827 ms: 'The selected resolution is 2560 x 1600.'
+{"model": "qwen3-vl:4b-instruct", "click_tool_calls": "1/11", "median_ms": 693, "max_ms": 4759, "questions_answered_without_acting": "3/3"}
+miss: the Network item in the left sidebar {"server_error": "{\"error\":{\"message\":\"invalid character 'y' after object key:value pair\",\"type\":\"api_error\",\"param\":null,\"code\":null}}\n"}
+miss: the Privacy item in the left sidebar {"role": "assistant", "content": "", "tool_calls": [{"id": "call_t0a84p0m", "index": 0, "type": "function", "function": {"name": "click", "arguments": "{\"x\":\"74\",\"y\":\"437\"}"}}]}
+miss: the toggle switch for HDR {"server_error": "{\"error\":{\"message\":\"invalid character ']' after object key:value pair\",\"type\":\"api_error\",\"param\":null,\"code\":null}}\n"}
+miss: the Scale dropdown {"role": "assistant", "content": "", "tool_calls": [{"id": "call_46ikt1my", "index": 0, "type": "function", "function": {"name": "click", "arguments": "{\"x\":[933,400],\"y\":400}"}}]}
+miss: the close window x in the top right corner {"role": "assistant", "content": "", "tool_calls": [{"id": "call_9dts3sqq", "index": 0, "type": "function", "function": {"name": "click", "arguments": "{\"x\":[981,17],\"y\":17}"}}]}
+question, tool used=False, 1496 ms: 'DDR5 and DDR4 are both types of dynamic random-access memory (DRAM) used in computers, but'
+question, tool used=False, 845 ms: 'Yes, HDR is turned on. The toggle switch next to "HDR" is in the blue-on position, indicat'
+question, tool used=False, 769 ms: 'The selected resolution is 2560 x 1600.'
+{"model": "qwen3-vl:8b-instruct", "click_tool_calls": "6/11", "median_ms": 827, "max_ms": 957, "questions_answered_without_acting": "3/3"}

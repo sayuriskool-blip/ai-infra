@@ -1,0 +1,7 @@
+  miss: the Privacy item in the left sidebar -> {"server_error": "{\"error\":{\"message\":\"invalid character '4' looking for beginning of object key string\",\"type\":\"api_error\",\"param\":null,\"code\":null}}\n"}
+{"model": "qwen3-vl:4b-instruct", "mode": "tools", "valid_correct_clicks": "10/11", "click_median_ms": 764, "click_max_ms": 903, "questions_answered_without_acting": "4/4", "answer_median_ms": 726}
+  miss: the Apply button -> {"answer": "Applied settings", "steps": [{"action": "press", "effect": "none", "text": "enter"}]}
+{"model": "qwen3-vl:4b-instruct", "mode": "schema", "valid_correct_clicks": "10/11", "click_median_ms": 517, "click_max_ms": 633, "questions_answered_without_acting": "4/4", "answer_median_ms": 423}
+  miss: the toggle switch for HDR -> {"role": "assistant", "content": "The HDR toggle switch is already turned on. Do you want me to turn it off?"}
+{"model": "qwen3-vl:8b-instruct", "mode": "tools", "valid_correct_clicks": "10/11", "click_median_ms": 935, "click_max_ms": 1023, "questions_answered_without_acting": "4/4", "answer_median_ms": 1080}
+{"model": "qwen3-vl:8b-instruct", "mode": "schema", "valid_correct_clicks": "11/11", "click_median_ms": 622, "click_max_ms": 717, "questions_answered_without_acting": "4/4", "answer_median_ms": 428}

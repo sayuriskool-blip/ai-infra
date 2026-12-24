@@ -1,0 +1,30 @@
+{
+  "label": "laptop-to-snowball-derp",
+  "model": "qwen3-vl:4b-instruct",
+  "host": "Windows",
+  "when": "2026-12-23 22:24",
+  "http_rtt_ms": 79.6,
+  "cold_load_s": 0.01,
+  "routing": {
+    "correct": "11/12",
+    "median_ms": 131,
+    "max_ms": 162,
+    "misses": [
+      "Rename every photo in this folder by date -> computer (wanted direct)"
+    ]
+  },
+  "answer": {
+    "ttft_ms": 96,
+    "tokens_per_s": 219.4
+  },
+  "grounding": {
+    "correct": "11/11",
+    "image": "settings_960.jpg",
+    "image_kb": 31,
+    "prompt_tokens": 1112,
+    "first_ms": 355,
+    "median_ms": 390,
+    "max_ms": 455,
+    "misses": []
+  }
+}
