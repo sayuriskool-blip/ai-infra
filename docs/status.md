@@ -11,16 +11,34 @@ Opensky (laptop) -> relay 127.0.0.1:11500 (laptop) -> Tailscale -> Ollama 127.0.
 - snowball serves `qwen3-vl:4b-instruct` and `qwen3-vl:8b-instruct`, both kept loaded (16 of 24.5 GB video memory). Ollama starts at sign-in.
 - Ollama is reachable only from the owner's Tailscale devices, never from campus Wi-Fi or the internet.
 - The relay starts at sign-in on the laptop. Opensky is connected to it and answers questions about the screen.
-- Voice is on. Ctrl+Space opens Opensky already listening; speech becomes text on the laptop, never on a server.
+- Voice is on. Ctrl+Space opens Opensky already listening; speech becomes text on the laptop, never on a server. Speech is set to English, which is faster than Automatic (0.45 s against 0.79 s for the same phrases).
+- Opensky's bar is patched on this laptop (`client/patch_opensky.py`, see below).
 - The relay sorts every request first. A question can only get a text answer: any click is removed in the relay, whatever the model says. If sorting fails, it counts as a question.
 - Opensky asks only before steps that could pay, send, share, delete, move, install or run a command. Only a person can press Allow: its approval window can't be read or clicked by automation.
-- T3 Code 0.1.17 is installed on the laptop and runs Claude Code through the owner's Claude subscription. See [t3-code.md](t3-code.md).
+- T3 Code 0.1.17 runs on the laptop and on snowball, reachable only from the owner's Tailscale devices. On the laptop it runs Claude Code through the owner's Claude subscription. See [t3-code.md](t3-code.md).
+
+## The patched bar
+
+Opensky's bar blinked and was awkward to open and close. `client/configure-opensky.ps1` changes one file of the installed app:
+
+| Before | Now |
+|---|---|
+| The bar hid for every screenshot (0.31 s for one question) | It stays; Windows leaves it out of the picture. A 15 ms blink remained in 3 of 8 runs |
+| Ctrl+Space closed it only if the bar had the keyboard | While it listens or works, Ctrl+Space stops and closes it from anywhere |
+| Holding Ctrl+Space opened and closed it over and over (13 times in 1.3 s) | One press, however long. Two presses less than 0.6 s apart count as one |
+
+- The bar no longer shows up in screenshots, recordings, screen sharing or remote control of this laptop.
+- An Opensky update removes the patch and the blinking comes back. Run `configure-opensky.ps1` again. If the new version's code differs, the patch changes nothing and says so.
+- The approval window is untouched. `-NoPatch` restores the original file.
+- Opensky's own tests give the same result with and without the patch (1,543 pass, 6 skipped).
 
 ## Known problems
 
 | Problem | Detail | Plan |
 |---|---|---|
 | It acts on what it hears | While Opensky is listening, nearby speech or a video counts as a request | Press Stop, or say "stop listening", when not using it |
+| A question may get lost right after Opensky starts | Seen once in eight runs, in the first start after patching. Cause unknown | Ask again. Look closer if it comes back |
+| Small targets on busy screens are often missed | 8B hit 29 of 42 at 960 pixels and 25 of 42 at 1440; spreadsheet cells were worst (`bench/small_targets.py`) | Try a second, zoomed-in look before the click, or another model |
 | Connection is relayed | Tailscale goes through its Los Angeles relay because campus Wi-Fi blocks a direct path. About 75-80 ms per request | Recheck when snowball has Ethernet or another network |
 | The large model pushes out the fast ones | Qwen4 35B takes 22 of 24.5 GB, so loading it unloads both fast models, and reloading takes seconds to over a minute | Unloaded for now. Decide how the Deep tier gets its turn before using it |
 
@@ -33,6 +51,8 @@ Opensky (laptop) -> relay 127.0.0.1:11500 (laptop) -> Tailscale -> Ollama 127.0.
 | Change Opensky's model | `powershell -ExecutionPolicy Bypass -File client\configure-opensky.ps1 -Model qwen3-vl:4b-instruct` |
 | Ask before every click | `powershell -ExecutionPolicy Bypass -File client\configure-opensky.ps1 -Ask all` |
 | Turn voice off | `powershell -ExecutionPolicy Bypass -File client\configure-opensky.ps1 -NoVoice` |
+| Put back Opensky's original bar | `powershell -ExecutionPolicy Bypass -File client\configure-opensky.ps1 -NoPatch` |
+| Test the bar (it opens, closes and listens briefly) | `powershell -ExecutionPolicy Bypass -File bench\bar_test.ps1` |
 | Unload the large model | `curl.exe http://127.0.0.1:11500/api/generate -d '{\"model\":\"qwen4:35b-a3b\",\"keep_alive\":0}'` |
 | Stop using snowball from this laptop | `powershell -ExecutionPolicy Bypass -File client\install-relay.ps1 -Remove` |
 | Stop sharing models (run on snowball) | `tailscale serve --tcp=11434 off` |
@@ -94,6 +114,6 @@ The first two rows ran while snowball was downloading a large model, so they may
 - Comparison with a cloud model and with a Mac
 - llama.cpp against Ollama
 - Health checks and automatic recovery beyond start at sign-in
-- T3 Code on snowball, so coding agents can run there and be controlled from the laptop or a phone (plan in [t3-code.md](t3-code.md))
+- T3 Code on snowball: Claude is not signed in there yet, so no agent has run on it (see [t3-code.md](t3-code.md))
 - 1Password, iPhone options
 - Tailscale signs snowball out when its key expires (180 days by default). Turning that off for snowball is an account setting for the owner
