@@ -1,0 +1,8 @@
+questions: 16/16 right, median 237 ms, worst 514 ms
+tasks: 12/12 right, median 384 ms, worst 465 ms
+new questions: 12/12 right, median 304 ms, worst 527 ms
+new tasks: 12/12 right, median 407 ms, worst 463 ms
+tasks for something not on screen: 5/6 right, median 248 ms, worst 358 ms
+  wrong: 'press play on Spotify' -> steps [{"action": "open", "effect": "none", "text": "Spotify"}] answer ''
+agreeing to an offer acts: True
+declining an offer does nothing: True

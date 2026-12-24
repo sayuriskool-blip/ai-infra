@@ -11,16 +11,17 @@ Opensky (laptop) -> relay 127.0.0.1:11500 (laptop) -> Tailscale -> Ollama 127.0.
 - snowball serves `qwen3-vl:4b-instruct` and `qwen3-vl:8b-instruct`, both kept loaded (16 of 24.5 GB video memory). Ollama starts at sign-in.
 - Ollama is reachable only from the owner's Tailscale devices, never from campus Wi-Fi or the internet.
 - The relay starts at sign-in on the laptop. Opensky is connected to it and answers questions about the screen.
-- Opensky asks before every click and keystroke. Only a person can press Allow: its approval window can't be read or clicked by automation.
+- Voice is on. Ctrl+Space opens Opensky already listening; speech becomes text on the laptop, never on a server.
+- The relay sorts every request first. A question can only get a text answer: any click is removed in the relay, whatever the model says. If sorting fails, it counts as a question.
+- Opensky asks only before steps that could pay, send, share, delete, move, install or run a command. Only a person can press Allow: its approval window can't be read or clicked by automation.
 
 ## Known problems
 
 | Problem | Detail | Plan |
 |---|---|---|
-| Opensky can act on a question | Asked "Which buttons are in the AI test pad window?" while that window was not visible, it pressed something instead of answering. Its default approval setting ("Only when it matters") let that through. With the window visible, it answered correctly and pressed nothing | Approvals are now "every click". Next: decide question or action before Opensky's model can propose steps |
+| It acts on what it hears | While Opensky is listening, nearby speech or a video counts as a request | Press Stop, or say "stop listening", when not using it |
 | Connection is relayed | Tailscale goes through its Los Angeles relay because campus Wi-Fi blocks a direct path. About 75-80 ms per request | Recheck when snowball has Ethernet or another network |
-| Frequent approval prompts | Side effect of asking before every click | Go back to `-Ask matters` once questions can no longer turn into clicks |
-| Voice is off | The microphone permission is the owner's to give | Opensky settings, Voice |
+| The large model pushes out the fast ones | Qwen4 35B takes 22 of 24.5 GB, so loading it unloads both fast models, and reloading takes seconds to over a minute | Unloaded for now. Decide how the Deep tier gets its turn before using it |
 
 ## How to
 
@@ -29,6 +30,9 @@ Opensky (laptop) -> relay 127.0.0.1:11500 (laptop) -> Tailscale -> Ollama 127.0.
 | Check the link | `powershell -ExecutionPolicy Bypass -File client\check-link.ps1` |
 | Restart the relay | `powershell -ExecutionPolicy Bypass -File client\install-relay.ps1` |
 | Change Opensky's model | `powershell -ExecutionPolicy Bypass -File client\configure-opensky.ps1 -Model qwen3-vl:4b-instruct` |
+| Ask before every click | `powershell -ExecutionPolicy Bypass -File client\configure-opensky.ps1 -Ask all` |
+| Turn voice off | `powershell -ExecutionPolicy Bypass -File client\configure-opensky.ps1 -NoVoice` |
+| Unload the large model | `curl.exe http://127.0.0.1:11500/api/generate -d '{\"model\":\"qwen4:35b-a3b\",\"keep_alive\":0}'` |
 | Stop using snowball from this laptop | `powershell -ExecutionPolicy Bypass -File client\install-relay.ps1 -Remove` |
 | Stop sharing models (run on snowball) | `tailscale serve --tcp=11434 off` |
 
@@ -61,18 +65,31 @@ Nobody is physically near it and it is on campus Wi-Fi. Chrome Remote Desktop is
 | Decide what kind of request it is, 4B | 0.12-0.13 s from the laptop, 0.04 s on snowball itself, 0.33 s on the laptop's own small model |
 | First word of an answer, 4B | 0.07-0.10 s |
 | Find a button on a new 960 px screenshot, 4B | 0.36 s first, 0.39 s median |
-| Choose a click in Opensky's format, 8B | 0.62 s median, 0.72 s worst of 11 |
+| Question from the relay to a full answer, 8B | 0.24-0.30 s median, 0.53 s worst |
+| Request to a chosen action, including sorting, 8B | 0.38-0.41 s median, 0.47 s worst |
+| Speech to text on the laptop, five computer-spoken phrases | 0.69-0.71 s, all words right. Real speech not measured |
+
+**The guard** (`bench\guard_test.py`, spoken-style requests against a fake settings screen, nothing clicked):
+
+| | Without | With |
+|---|---|---|
+| Questions that would have acted | 10 of 28 | 0 of 28 |
+| Requests carried out | 24 of 24 | 24 of 24 |
+| Requests for something not on screen that acted anyway | 5 of 6, four of them wrong clicks | 1 of 6 (opened Spotify when asked to play it) |
+
+**Large model, Qwen4 35B:** about 100-112 tokens a second on snowball. Its other numbers are not reliable: another test was competing for the graphics card. Rerun it alone.
 
 End to end, tested once: "Click the Blue button" typed into Opensky, model on snowball chose it, Opensky asked, Allow was pressed, and `bench\testpad.ps1` logged the click. The time from request to click is not measured yet: the timing script gave unreliable numbers and was removed.
 
-These ran while snowball was downloading a large model, so they may improve. Raw numbers are in `results/`.
+The first two rows ran while snowball was downloading a large model, so they may improve. Raw numbers are in `results/`.
 
 ## Not done yet
 
-- Large model (Qwen4 35B) for the Deep tier: downloading on snowball
-- Routing: question, research or action, before anything can click
+- Deep tier: rerun Qwen4 35B alone, then decide when it is loaded
+- Research routing: a question that needs the web is still answered from the model's memory or the screen
 - Reliable request-to-click timing
-- Voice, and hotkeys for the three tiers
+- Hotkeys for the three tiers, streaming speech, spoken replies
+- Asked for: ChatGPT-style voice for questions. OpenAI's live voice model needs an API key, costs per use, and would need to be added for questions only
 - Comparison with a cloud model and with a Mac
 - llama.cpp against Ollama
 - Health checks and automatic recovery beyond start at sign-in

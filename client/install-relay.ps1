@@ -8,9 +8,11 @@ $base = & py -3 -c 'import sys;print(sys.base_prefix)' 2>$null   # no double quo
 $py = if ($base) { Join-Path $base 'pythonw.exe' }
 if (-not $py -or -not (Test-Path $py)) { Write-Host 'Python 3 is needed: winget install Python.Python.3.14'; exit 1 }
 $relay = Join-Path $PSScriptRoot 'relay.py'
+$log = Join-Path $PSScriptRoot 'relay.log'   # times and question/task only, never what was said; not in git
+$cmd = "`"$relay`" --target $Target --port $Port --log `"$log`""
 $s = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
-$s.TargetPath = $py; $s.Arguments = "`"$relay`" --target $Target --port $Port"; $s.WorkingDirectory = $PSScriptRoot; $s.Save()
-Start-Process $py -ArgumentList "`"$relay`" --target $Target --port $Port" -WindowStyle Hidden
+$s.TargetPath = $py; $s.Arguments = $cmd; $s.WorkingDirectory = $PSScriptRoot; $s.Save()
+Start-Process $py -ArgumentList $cmd -WindowStyle Hidden
 Start-Sleep 2
 try { "Relay works: http://127.0.0.1:$Port -> $Target, Ollama $((Invoke-RestMethod "http://127.0.0.1:$Port/api/version" -TimeoutSec 10).version)" } catch { "Relay started but $Target did not answer: $($_.Exception.Message)" }
 "Starts at sign-in: $(Test-Path $lnk)"
