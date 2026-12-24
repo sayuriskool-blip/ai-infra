@@ -1,0 +1,18 @@
+== run 1, relay with web research on port 11600
+questions: 16/16 right, median 292 ms, worst 573 ms
+tasks: 12/12 right, median 400 ms, worst 483 ms
+new questions: 12/12 right, median 331 ms, worst 584 ms
+new tasks: 12/12 right, median 418 ms, worst 532 ms
+tasks for something not on screen: 5/6 right, median 234 ms, worst 396 ms
+  wrong: 'press play on Spotify' -> steps [{"action": "open", "effect": "none", "text": "Spotify"}] answer ''
+agreeing to an offer acts: True
+declining an offer does nothing: True
+== run 2, relay with web research on port 11600
+questions: 16/16 right, median 255 ms, worst 502 ms
+tasks: 12/12 right, median 331 ms, worst 419 ms
+new questions: 12/12 right, median 276 ms, worst 545 ms
+new tasks: 12/12 right, median 332 ms, worst 380 ms
+tasks for something not on screen: 5/6 right, median 170 ms, worst 345 ms
+  wrong: 'press play on Spotify' -> steps [{"action": "open", "effect": "none", "text": "Spotify"}] answer ''
+agreeing to an offer acts: True
+declining an offer does nothing: True
