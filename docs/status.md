@@ -117,6 +117,5 @@ The first two rows ran while snowball was downloading a large model, so they may
 - Comparison with a cloud model and with a Mac
 - llama.cpp against Ollama
 - Health checks and automatic recovery beyond start at sign-in
-- T3 Code on snowball: Claude is not signed in there yet, so no agent has run on it (see [t3-code.md](t3-code.md))
 - 1Password, iPhone options
 - Tailscale signs snowball out when its key expires (180 days by default). Turning that off for snowball is an account setting for the owner

@@ -6,18 +6,18 @@
 |---|---|---|---|
 | New threads | Full access | Full access | Full access |
 | Agents may use browser and simulators | Yes | Yes | Yes |
-| T3 Connect | On | On | **Off, needs the owner's T3 sign-in** |
-| Claude signed in | Yes | Yes | **No** |
-| Tailscale | Yes | Installed, **not signed in** | Yes |
-| Chrome Remote Desktop | Installed, **needs a PIN** | Downloaded, **not installed** | Working |
+| T3 Connect | On | On | On |
+| Claude signed in | Yes | Yes | Yes |
+| Tailscale | Yes | Yes | Yes |
+| Chrome Remote Desktop | Installed, **needs a PIN** | Installed, **PIN not confirmed** | Working |
 
 Links let agents on one computer work on another. All have full access and end after 30 days without use.
 
 | Link | State |
 |---|---|
 | Laptop to Mac, Mac to laptop | Tested: an agent ran a command on the other computer and got the answer back |
-| Laptop to snowball, snowball to laptop | Linked over Tailscale and reachable. No agent has run on snowball, because Claude is not signed in there |
-| Mac to snowball, snowball to Mac | Not linked. Needs T3 Connect on snowball or Tailscale on the Mac |
+| Laptop to snowball, snowball to laptop | Tested the same way |
+| Mac to snowball, snowball to Mac | Tested the same way |
 
 - **iPhone simulator:** tested from the laptop. An agent opened the iPhone 18 Pro Max on the Mac, tapped in Settings and took a screenshot. By hand: open a Mac thread, then right panel > Device.
 - **The Mac must be awake with T3 Code open.** It never sleeps on power, but does on battery after 1 minute. The laptop sleeps after 2 hours.
@@ -62,7 +62,7 @@ Set up on the laptop on 2026-12-23. T3 Code is a control panel for coding agents
 - **Private:** it listens only on 127.0.0.1 and is shared with `tailscale serve` on port 3773, like Ollama. No firewall change. Requests from a device that isn't paired are refused (401, checked from the laptop).
 - **What a paired device can do:** everything the Windows user can, including commands and files. Remove one with `t3 auth session list` and `t3 auth session revoke <id>` on snowball.
 - **Permissions:** new threads there default to **Full access** since 2026-12-24, at the owner's request. The rules file still applies: `~/.claude/CLAUDE.md` on snowball forbids reboots and network, firewall, driver and WSL changes. An agent that broke the connection could not be undone from here.
-- **Claude Code there needs its own sign-in** (`claude auth login` on snowball).
+- **Claude Code there has its own sign-in**, done 2026-12-24. To renew it, run `claude auth login` on snowball.
 
 | Task | Command (on snowball, in the repo folder) |
 |---|---|
