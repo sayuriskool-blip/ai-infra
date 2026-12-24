@@ -1,0 +1,21 @@
+{
+  "label": "laptop-local",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "host": "Windows",
+  "when": "2026-12-23 22:11",
+  "http_rtt_ms": 0.3,
+  "cold_load_s": 0.01,
+  "routing": {
+    "correct": "10/12",
+    "median_ms": 330,
+    "max_ms": 340,
+    "misses": [
+      "Put these three windows side by side -> chat (wanted computer)",
+      "Research the best local speech model and install it -> research (wanted hybrid)"
+    ]
+  },
+  "answer": {
+    "ttft_ms": 147,
+    "tokens_per_s": 30.2
+  }
+}

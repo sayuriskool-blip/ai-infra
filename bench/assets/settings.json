@@ -1,0 +1,105 @@
+{
+    "width":  1440,
+    "height":  900,
+    "targets":  [
+                    {
+                        "ask":  "the Network item in the left sidebar",
+                        "box":  [
+                                    8,
+                                    186,
+                                    252,
+                                    226
+                                ]
+                    },
+                    {
+                        "ask":  "the Privacy item in the left sidebar",
+                        "box":  [
+                                    8,
+                                    378,
+                                    252,
+                                    418
+                                ]
+                    },
+                    {
+                        "ask":  "the toggle switch for Night light",
+                        "box":  [
+                                    1310,
+                                    190,
+                                    1374,
+                                    230
+                                ]
+                    },
+                    {
+                        "ask":  "the Turn on now button",
+                        "box":  [
+                                    1180,
+                                    194,
+                                    1290,
+                                    226
+                                ]
+                    },
+                    {
+                        "ask":  "the toggle switch for HDR",
+                        "box":  [
+                                    1310,
+                                    268,
+                                    1374,
+                                    308
+                                ]
+                    },
+                    {
+                        "ask":  "the Scale dropdown",
+                        "box":  [
+                                    1180,
+                                    350,
+                                    1364,
+                                    382
+                                ]
+                    },
+                    {
+                        "ask":  "the Resolution dropdown",
+                        "box":  [
+                                    1180,
+                                    428,
+                                    1364,
+                                    460
+                                ]
+                    },
+                    {
+                        "ask":  "the Orientation dropdown",
+                        "box":  [
+                                    1180,
+                                    506,
+                                    1364,
+                                    538
+                                ]
+                    },
+                    {
+                        "ask":  "the Cancel button",
+                        "box":  [
+                                    1130,
+                                    820,
+                                    1250,
+                                    858
+                                ]
+                    },
+                    {
+                        "ask":  "the Apply button",
+                        "box":  [
+                                    1270,
+                                    820,
+                                    1390,
+                                    858
+                                ]
+                    },
+                    {
+                        "ask":  "the close window x in the top right corner",
+                        "box":  [
+                                    1396,
+                                    2,
+                                    1436,
+                                    36
+                                ]
+                    }
+                ]
+}
