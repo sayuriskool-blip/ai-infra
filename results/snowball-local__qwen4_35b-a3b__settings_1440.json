@@ -1,0 +1,30 @@
+{
+  "label": "snowball-local",
+  "model": "qwen4:35b-a3b",
+  "host": "Windows",
+  "when": "2026-12-23 22:34",
+  "http_rtt_ms": 0.1,
+  "cold_load_s": 81.88,
+  "routing": {
+    "correct": "11/12",
+    "median_ms": 407,
+    "max_ms": 2317,
+    "misses": [
+      "Research the best local speech model and install it -> research (wanted hybrid)"
+    ]
+  },
+  "answer": {
+    "ttft_ms": 175,
+    "tokens_per_s": 111.9
+  },
+  "grounding": {
+    "correct": "11/11",
+    "image": "settings_1440.jpg",
+    "image_kb": 63,
+    "prompt_tokens": 1321,
+    "first_ms": 5904,
+    "median_ms": 5802,
+    "max_ms": 26087,
+    "misses": []
+  }
+}

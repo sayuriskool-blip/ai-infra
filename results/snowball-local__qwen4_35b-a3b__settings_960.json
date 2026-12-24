@@ -1,0 +1,33 @@
+{
+  "label": "snowball-local",
+  "model": "qwen4:35b-a3b",
+  "host": "Windows",
+  "when": "2026-12-23 22:37",
+  "http_rtt_ms": 0.1,
+  "cold_load_s": 19.04,
+  "routing": {
+    "correct": "11/12",
+    "median_ms": 20542,
+    "max_ms": 21407,
+    "misses": [
+      "Research the best local speech model and install it -> research (wanted hybrid)"
+    ]
+  },
+  "answer": {
+    "ttft_ms": 19695,
+    "tokens_per_s": 97.8
+  },
+  "grounding": {
+    "correct": "9/11",
+    "image": "settings_960.jpg",
+    "image_kb": 31,
+    "prompt_tokens": 631,
+    "first_ms": 1523,
+    "median_ms": 1189,
+    "max_ms": 1247,
+    "misses": [
+      "the toggle switch for Night light -> 0.0,0.0 box [1310, 190, 1374, 230]",
+      "the Resolution dropdown -> 0.0,0.0 box [1180, 428, 1364, 460]"
+    ]
+  }
+}
